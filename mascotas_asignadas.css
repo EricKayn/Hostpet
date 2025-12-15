@@ -1,0 +1,174 @@
+/*
+ * Archivo: mascotas_asignadas.css
+ * Estilos específicos para la página Mascotas Asignadas del Trabajador
+ */
+
+:root {
+    --color-principal: #f59f00; /* Naranja */
+    --color-texto: #333;
+    --color-gris-claro: #f4f4f4;
+
+    /* Colores de Estatus de Servicio (Adaptado del diseño) */
+    --status-proceso-bg: #dbeafe; /* Azul claro para En proceso */
+    --status-proceso-text: #3b82f6;
+    --status-pendiente-bg: #fff9e6; /* Naranja claro para Pendiente */
+    --status-pendiente-text: #f97316;
+    --status-completado-bg: #d1fae5; /* Verde claro para Completado */
+    --status-completado-text: #10b981;
+    
+    /* Colores de Estatus de Mascota (El tag dentro de la tarjeta) */
+    --mascota-cuidados-bg: #ffe7d9; 
+    --mascota-cuidados-text: #f56565; /* Rojo/Salmón */
+    --mascota-casa-bg: #ebf5ff; 
+    --mascota-casa-text: #4299e1; /* Azul */
+    --mascota-pendiente-bg: #fffbe6; 
+    --mascota-pendiente-text: #d69e2e; /* Amarillo/Dorado */
+}
+
+
+/* ==================================== */
+/* 1. LAYOUT Y FILTROS */
+/* ==================================== */
+
+/* Reutilizamos los estilos de búsqueda y filtros de mis_tareas.css */
+.search-and-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.filter-tabs button.tag-pendiente {
+    background-color: var(--status-pendiente-bg);
+    color: var(--status-pendiente-text);
+    font-weight: bold;
+}
+.filter-tabs button.tag-completado {
+    background-color: var(--status-completado-bg);
+    color: var(--status-completado-text);
+    font-weight: bold;
+}
+
+/* ==================================== */
+/* 2. TARJETAS DE MASCOTAS */
+/* ==================================== */
+
+.mascotas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mascota-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    /* Grid layout para organizar la información */
+    display: grid;
+    grid-template-columns: 3fr 2fr 1.5fr; /* Info | Notas | Resumen/Estatus */
+    grid-template-rows: auto auto;
+    grid-template-areas: 
+        "info resumen status"
+        "notes notes status";
+    gap: 5px 20px;
+    position: relative;
+    align-items: flex-start;
+}
+
+/* --- Área de Información (Icono, Nombre, Dueño) --- */
+.mascota-info {
+    grid-area: info;
+    display: flex;
+    align-items: flex-start;
+}
+
+.icon-mascota {
+    font-size: 2.2em;
+    padding: 10px;
+    border-radius: 50%;
+    margin-right: 15px;
+    background-color: var(--color-gris-claro);
+    color: #4299e1; /* Azul suave */
+    line-height: 1;
+}
+
+.nombre-mascota {
+    margin: 0;
+    font-size: 1.2em;
+    color: var(--color-texto);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.caracteristicas, .dueno {
+    margin: 3px 0;
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* Tag de Estatus de Mascota (dentro del nombre) */
+.tag-mascota {
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 0.7em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.tag-en-cuidados { background-color: var(--mascota-cuidados-bg); color: var(--mascota-cuidados-text); }
+.tag-en-casa { background-color: var(--mascota-casa-bg); color: var(--mascota-casa-text); }
+.tag-pendiente { background-color: var(--mascota-pendiente-bg); color: var(--mascota-pendiente-text); }
+
+
+/* --- Área de Notas --- */
+.notes-mascota {
+    grid-area: notes;
+    font-size: 0.9em;
+    color: #777;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #eee;
+}
+
+/* --- Área de Resumen del Servicio --- */
+.resumen-servicio {
+    grid-area: resumen;
+    font-size: 0.95em;
+    color: #555;
+    padding-top: 10px;
+}
+.resumen-servicio p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* --- Área del Tag de Estatus del Servicio --- */
+.status-tag-container {
+    grid-area: status;
+    display: flex;
+    justify-content: flex-end; /* Alinear el tag a la derecha */
+    align-self: flex-start; /* Alinear a la parte superior */
+    padding-top: 10px;
+}
+
+.tag-estado {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+/* Colores de Tags de Estado de Servicio */
+.tag-en-proceso { 
+    background-color: var(--status-proceso-bg); 
+    color: var(--status-proceso-text); 
+}
+.tag-pendiente { 
+    background-color: var(--status-pendiente-bg); 
+    color: var(--status-pendiente-text); 
+}
+.tag-completado { 
+    background-color: var(--status-completado-bg); 
+    color: var(--status-completado-text); 
+}
